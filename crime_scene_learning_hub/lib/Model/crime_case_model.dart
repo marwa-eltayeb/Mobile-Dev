@@ -50,8 +50,9 @@ class EvidenceItem {
   final String title;
   final String description;
   final IconData icon;
+  bool isReviewed;
 
-  EvidenceItem(this.label, this.title, this.description, this.icon);
+  EvidenceItem(this.label, this.title, this.description, this.icon, {this.isReviewed = false});
 
   factory EvidenceItem.fromJson(Map<String, dynamic> json) {
     IconData iconData;

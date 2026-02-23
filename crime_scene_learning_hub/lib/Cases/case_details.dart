@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:timeline_tile/timeline_tile.dart';
 import 'package:crime_scene_learning_hub/model/crime_case_model.dart';
-import 'all_cases.dart';
 import 'evidence_viewer.dart';
 import 'suspect_profile.dart';
 
@@ -147,52 +146,11 @@ class CaseDetailsPage extends StatelessWidget {
     );
   }
 
+  // ------------------------------
+  // Evidence Card
+  // ------------------------------
   Widget _buildEvidenceCard(BuildContext context, EvidenceItem item) {
-    return Padding(
-      padding: const EdgeInsets.all(12.0),
-      child: GestureDetector(
-        onTap: () {
-          // Open EvidenceViewerPage
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => EvidenceViewerPage(
-                title: item.title,
-                description: item.description,
-                example: 'Example or code snippet can go here', // Extend model if needed
-              ),
-            ),
-          );
-        },
-        child: Card(
-          elevation: 4,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.label,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.bold, color: Colors.black),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  item.title,
-                  style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  item.description,
-                  style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[700]),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+    return _EvidenceCard(item: item);
   }
 
   // ------------------------------
@@ -222,6 +180,85 @@ class CaseDetailsPage extends StatelessWidget {
         const SizedBox(height: 8),
         child,
       ]),
+    );
+  }
+}
+
+class _EvidenceCard extends StatefulWidget {
+  final EvidenceItem item;
+  const _EvidenceCard({required this.item,});
+
+  @override
+  State<_EvidenceCard> createState() => _EvidenceCardState();
+}
+
+class _EvidenceCardState extends State<_EvidenceCard> {
+  @override
+  Widget build(BuildContext context) {
+    final item = widget.item;
+    return Padding(
+      padding: const EdgeInsets.all(12.0),
+      child: GestureDetector(
+        onTap: () {
+          setState(() {
+            item.isReviewed = true;
+          });
+          // Open EvidenceViewerPage
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => EvidenceViewerPage(
+                title: item.title,
+                description: item.description,
+                example: 'Example or code snippet can go here', // Extend model if needed
+              ),
+            ),
+          );
+        },
+        child: Card(
+          elevation: 4,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      item.label,
+                      style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.bold, color: Colors.black),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: item.isReviewed ? Colors.green : Colors.grey,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        item.isReviewed ? "Reviewed" : "Pending",
+                        style: const TextStyle(color: Colors.white, fontSize: 10),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  item.title,
+                  style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  item.description,
+                  style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[700]),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
